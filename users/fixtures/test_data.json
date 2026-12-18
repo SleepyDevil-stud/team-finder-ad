@@ -1,0 +1,146 @@
+[
+  {
+    "model": "users.user",
+    "pk": 1,
+    "fields": {
+      "email": "admin@example.com",
+      "name": "Иван",
+      "surname": "Админов",
+      "avatar": "",
+      "phone": "+79990000001",
+      "github_url": "https://github.com/admin",
+      "about": "Администратор системы",
+      "is_active": true,
+      "is_staff": true,
+      "is_superuser": true,
+      "date_joined": "2024-01-01T10:00:00Z",
+      "password": "pbkdf2_sha256$1000000$hQSstSq2WDnm1Dxaa9TNfS$8uWJPDIJ7Na/MfkpncZkFtMLGB2qXrvi7rAhu9a9p9o=",
+      "favorite_projects": []
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 2,
+    "fields": {
+      "email": "alice@example.com",
+      "name": "Алиса",
+      "surname": "Петрова",
+      "avatar": "",
+      "phone": "+79990000002",
+      "github_url": "https://github.com/alice",
+      "about": "Backend-разработчица",
+      "is_active": true,
+      "is_staff": false,
+      "is_superuser": false,
+      "date_joined": "2024-02-01T10:00:00Z",
+      "password": "pbkdf2_sha256$1000000$hQSstSq2WDnm1Dxaa9TNfS$8uWJPDIJ7Na/MfkpncZkFtMLGB2qXrvi7rAhu9a9p9o=",
+      "favorite_projects": [1, 4]
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 3,
+    "fields": {
+      "email": "bob@example.com",
+      "name": "Борис",
+      "surname": "Сидоров",
+      "avatar": "",
+      "phone": "+79990000003",
+      "github_url": "https://github.com/bob",
+      "about": "Frontend-разработчик",
+      "is_active": true,
+      "is_staff": false,
+      "is_superuser": false,
+      "date_joined": "2024-03-01T10:00:00Z",
+      "password": "pbkdf2_sha256$1000000$hQSstSq2WDnm1Dxaa9TNfS$8uWJPDIJ7Na/MfkpncZkFtMLGB2qXrvi7rAhu9a9p9o=",
+      "favorite_projects": [2, 5]
+    }
+  },
+
+  {
+    "model": "projects.skill",
+    "pk": 1,
+    "fields": { "name": "Python" }
+  },
+  {
+    "model": "projects.skill",
+    "pk": 2,
+    "fields": { "name": "Django" }
+  },
+  {
+    "model": "projects.skill",
+    "pk": 3,
+    "fields": { "name": "PostgreSQL" }
+  },
+
+  {
+    "model": "projects.project",
+    "pk": 1,
+    "fields": {
+      "name": "Backend API для маркетплейса",
+      "description": "REST API на Django DRF",
+      "owner": 2,
+      "created_at": "2024-04-01T10:00:00Z",
+      "github_url": "https://github.com/alice/marketplace-api",
+      "status": "open",
+      "participants": [2, 3],
+      "skills": [1, 2]
+    }
+  },
+  {
+    "model": "projects.project",
+    "pk": 2,
+    "fields": {
+      "name": "Фронтенд для маркетплейса",
+      "description": "React-приложение",
+      "owner": 3,
+      "created_at": "2024-04-02T10:00:00Z",
+      "github_url": "https://github.com/bob/marketplace-front",
+      "status": "open",
+      "participants": [3],
+      "skills": [2, 3]
+    }
+  },
+  {
+    "model": "projects.project",
+    "pk": 3,
+    "fields": {
+      "name": "Бот для уведомлений",
+      "description": "Telegram-бот на Python",
+      "owner": 1,
+      "created_at": "2024-04-03T10:00:00Z",
+      "github_url": "https://github.com/admin/tg-bot",
+      "status": "open",
+      "participants": [1, 2],
+      "skills": [1]
+    }
+  },
+  {
+    "model": "projects.project",
+    "pk": 4,
+    "fields": {
+      "name": "Аналитика продаж",
+      "description": "Дашборд на Django + PostgreSQL",
+      "owner": 2,
+      "created_at": "2024-04-04T10:00:00Z",
+      "github_url": "https://github.com/alice/sales-analytics",
+      "status": "closed",
+      "participants": [2],
+      "skills": [1]
+    }
+  },
+  {
+    "model": "projects.project",
+    "pk": 5,
+    "fields": {
+      "name": "Парсер вакансий",
+      "description": "Сбор вакансий с hh.ru",
+      "owner": 3,
+      "created_at": "2024-04-05T10:00:00Z",
+      "github_url": "https://github.com/bob/vacancy-parser",
+      "status": "open",
+      "participants": [3],
+      "skills": [1]
+    }
+  }
+]

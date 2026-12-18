@@ -21,6 +21,15 @@
 
     <p class="project-card-description">{{ project.description|truncatechars:150 }}</p>
 
+    {% if request.user.is_authenticated %}
+    <button type="button" class="project-fav-icon {% if project in request.user.favorite_projects.all %}favorite{% else %}not-favorite{% endif %}"
+            data-project-id="{{ project.id }}"
+            data-fav="{% if project in request.user.favorite_projects.all %}true{% else %}false{% endif %}"
+            aria-label="Добавить в избранное">
+        {% include 'includes/svg/heart.html' %}
+    </button>
+    {% endif %}
+
     <div class="project-card-footer">
         <span class="project-status-black">
             {% if project.status == "open" %}
