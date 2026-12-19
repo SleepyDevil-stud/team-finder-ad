@@ -1,5 +1,5 @@
-from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
+from django.core.management.base import BaseCommand
 
 
 class Command(BaseCommand):
@@ -9,18 +9,19 @@ class Command(BaseCommand):
         parser.add_argument(
             "--force",
             action="store_true",
-            help="Перегенерировать аватарки даже у пользователей, у которых они уже есть",
+            help=(
+                "Перегенерировать аватарки даже у пользователей, "
+                "у которых они уже есть"
+            ),
         )
 
     def handle(self, *args, **options):
-        User = get_user_model()
+        user_model = get_user_model()
         force = options["force"]
         updated = 0
 
-        for user in User.objects.all():
+        for user in user_model.objects.all():
             if force or not user.avatar:
-                # save() сам вызовет generate_avatar, если avatar пустой;
-                # при --force предварительно очищаем поле
                 if force:
                     user.avatar = ""
                 user.save()

@@ -1,19 +1,32 @@
-from django.db import models
 import io
 import random
 import uuid
 
-from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
+from django.contrib.auth.models import (
+    AbstractBaseUser,
+    BaseUserManager,
+    PermissionsMixin,
+)
 from django.core.files.base import ContentFile
 from django.db import models
 from django.utils import timezone
 from PIL import Image, ImageDraw, ImageFont
 
+from common.constants import (
+    AVATAR_FONT_SIZE,
+    AVATAR_SIZE,
+    USER_ABOUT_MAX_LENGTH,
+    USER_NAME_MAX_LENGTH,
+    USER_PHONE_MAX_LENGTH,
+)
+
 
 class UserManager(BaseUserManager):
     """Менеджер пользователей с email в качестве идентификатора."""
 
-    def create_user(self, email, name, surname, phone, password=None, **extra_fields):
+    def create_user(
+        self, email, name, surname, phone, password=None, **extra_fields
+    ):
         if not email:
             raise ValueError("Email обязателен")
         if not name:
@@ -23,9 +36,8 @@ class UserManager(BaseUserManager):
         if not phone:
             raise ValueError("Телефон обязателен")
 
-        email = self.normalize_email(email)
         user = self.model(
-            email=email,
+            email=self.normalize_email(email),
             name=name,
             surname=surname,
             phone=phone,
@@ -35,7 +47,9 @@ class UserManager(BaseUserManager):
         user.save(using=self._db)
         return user
 
-    def create_superuser(self, email, name, surname, phone, password=None, **extra_fields):
+    def create_superuser(
+        self, email, name, surname, phone, password=None, **extra_fields
+    ):
         extra_fields.setdefault("is_staff", True)
         extra_fields.setdefault("is_active", True)
         extra_fields.setdefault("is_superuser", True)
@@ -55,11 +69,8 @@ class UserManager(BaseUserManager):
         )
 
 
-
 def generate_avatar(first_letter: str) -> ContentFile:
     """Генерирует аватарку с первой буквой имени на однотонном фоне."""
-    size = 256
-
     background_palette = [
         (92, 122, 138),
         (108, 138, 92),
@@ -68,32 +79,26 @@ def generate_avatar(first_letter: str) -> ContentFile:
         (138, 122, 92),
         (92, 138, 138),
     ]
-
-    background_color = random.choice(background_palette)
-    text_color = (245, 245, 245)
-
-    img = Image.new("RGB", (size, size), background_color)
-    draw = ImageDraw.Draw(img)
-
+    image = Image.new(
+        "RGB",
+        (AVATAR_SIZE, AVATAR_SIZE),
+        random.choice(background_palette),
+    )
+    draw = ImageDraw.Draw(image)
     letter = (first_letter or "?").strip()[:1].upper()
-
-    
     font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
-    font = ImageFont.truetype(font_path, 150)
-
-    
+    font = ImageFont.truetype(font_path, AVATAR_FONT_SIZE)
     draw.text(
-        (size / 2, size / 2),
+        (AVATAR_SIZE / 2, AVATAR_SIZE / 2),
         letter,
-        fill=text_color,
+        fill=(245, 245, 245),
         font=font,
         anchor="mm",
     )
 
     buffer = io.BytesIO()
-    img.save(buffer, format="PNG")
+    image.save(buffer, format="PNG")
     buffer.seek(0)
-
     filename = f"avatar_{uuid.uuid4().hex}.png"
     return ContentFile(buffer.read(), name=filename)
 
@@ -104,11 +109,11 @@ class User(AbstractBaseUser, PermissionsMixin):
         verbose_name="Email",
     )
     name = models.CharField(
-        max_length=124,
+        max_length=USER_NAME_MAX_LENGTH,
         verbose_name="Имя",
     )
     surname = models.CharField(
-        max_length=124,
+        max_length=USER_NAME_MAX_LENGTH,
         verbose_name="Фамилия",
     )
     avatar = models.ImageField(
@@ -116,7 +121,7 @@ class User(AbstractBaseUser, PermissionsMixin):
         verbose_name="Аватарка",
     )
     phone = models.CharField(
-        max_length=12,
+        max_length=USER_PHONE_MAX_LENGTH,
         verbose_name="Телефон",
     )
     github_url = models.URLField(
@@ -125,7 +130,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     )
     about = models.TextField(
         blank=True,
-        max_length=256,
+        max_length=USER_ABOUT_MAX_LENGTH,
         verbose_name="О профиле",
     )
     is_active = models.BooleanField(
@@ -136,10 +141,12 @@ class User(AbstractBaseUser, PermissionsMixin):
         default=False,
         verbose_name="Администратор",
     )
-    favorite_projects = models.ManyToManyField("projects.Project",
-                                                blank=True, 
-                                                related_name="favorited_by", 
-                                                verbose_name="Избранные проекты")
+    favorite_projects = models.ManyToManyField(
+        "projects.Project",
+        blank=True,
+        related_name="favorited_by",
+        verbose_name="Избранные проекты",
+    )
     date_joined = models.DateTimeField(
         default=timezone.now,
         verbose_name="Дата регистрации",
@@ -153,12 +160,13 @@ class User(AbstractBaseUser, PermissionsMixin):
     class Meta:
         verbose_name = "Пользователь"
         verbose_name_plural = "Пользователи"
+        ordering = ["id"]
 
     def __str__(self):
         return f"{self.name} {self.surname} <{self.email}>"
 
     def save(self, *args, **kwargs):
-        # Генерируем аватарку, если её ещё нет
         if not self.avatar:
-            self.avatar = generate_avatar(self.name[:1] if self.name else "?")
+            first_letter = self.name[:1] if self.name else "?"
+            self.avatar = generate_avatar(first_letter)
         super().save(*args, **kwargs)

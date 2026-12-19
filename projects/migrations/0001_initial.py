@@ -5,39 +5,90 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
-    dependencies = [
-    ]
+    dependencies = []
 
     operations = [
         migrations.CreateModel(
-            name='Project',
+            name="Project",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=200, verbose_name='Название проекта')),
-                ('description', models.TextField(blank=True, verbose_name='Описание проекта')),
-                ('created_at', models.DateTimeField(default=django.utils.timezone.now, verbose_name='Дата создания')),
-                ('github_url', models.URLField(blank=True, verbose_name='Ссылка на Github')),
-                ('status', models.CharField(choices=[('open', 'Open'), ('closed', 'Closed')], max_length=6, verbose_name='Статус проекта')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "name",
+                    models.CharField(
+                        max_length=200,
+                        verbose_name="Название проекта",
+                    ),
+                ),
+                (
+                    "description",
+                    models.TextField(
+                        blank=True,
+                        verbose_name="Описание проекта",
+                    ),
+                ),
+                (
+                    "created_at",
+                    models.DateTimeField(
+                        default=django.utils.timezone.now,
+                        verbose_name="Дата создания",
+                    ),
+                ),
+                (
+                    "github_url",
+                    models.URLField(
+                        blank=True,
+                        verbose_name="Ссылка на Github",
+                    ),
+                ),
+                (
+                    "status",
+                    models.CharField(
+                        choices=[("open", "Open"), ("closed", "Closed")],
+                        max_length=6,
+                        verbose_name="Статус проекта",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Проект',
-                'verbose_name_plural': 'Проекты',
-                'ordering': ['-created_at'],
+                "verbose_name": "Проект",
+                "verbose_name_plural": "Проекты",
+                "ordering": ["-created_at"],
             },
         ),
         migrations.CreateModel(
-            name='Skill',
+            name="Skill",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('name', models.CharField(max_length=124, verbose_name='Название навыка')),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "name",
+                    models.CharField(
+                        max_length=124,
+                        verbose_name="Название навыка",
+                    ),
+                ),
             ],
             options={
-                'verbose_name': 'Навык',
-                'verbose_name_plural': 'Навыки',
-                'ordering': ['name'],
+                "verbose_name": "Навык",
+                "verbose_name_plural": "Навыки",
+                "ordering": ["name"],
             },
         ),
     ]

@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from django.urls import reverse_lazy
 from decouple import config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -40,9 +41,7 @@ ROOT_URLCONF = 'team_finder.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [
-            BASE_DIR / f"templates_var{config('TASK_VERSION', default='3')}",
-        ],
+        'DIRS': [BASE_DIR / "templates_var3"],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -110,7 +109,7 @@ USE_I18N = True
 USE_TZ = True
 
 AUTH_USER_MODEL = 'users.User'
-LOGIN_URL = '/users/login/'
+LOGIN_URL = reverse_lazy('users:login')
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
