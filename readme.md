@@ -48,7 +48,7 @@ Docker Compose соберёт и запустит два контейнера:
 ### 3. Открытие приложения
 
 # Основные страницы приложения
-
+**Вики-приложения:** [Документация (Wiki)](https://github.com/SleepyDevil-stud/team-finder-ad/wiki) 
 **Главная страница приложения:** [http://localhost:8000/projects/list/](http://localhost:8000/projects/list/)
 
 **Панель администратора Django:** [http://localhost:8000/admin/](http://localhost:8000/admin/)
