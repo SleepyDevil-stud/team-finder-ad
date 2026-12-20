@@ -4,7 +4,7 @@
 >
 >**Котакты:** DleepyD@yandex.ru , lordini.16@gmail.com
 >
->**Профиль GitHub:** SleepyDevil-stud https://github.com/SleepyDevil-stud
+>**Профиль GitHub:** [SleepyDevil-stud](https://github.com/SleepyDevil-stud)
 >
 >---
 >
@@ -25,7 +25,7 @@
 
 ```bash
 git clone https://github.com/SleepyDevil-stud/team-finder-ad.git
-cd <папка_проекта>
+cd team-finder-ad
 ```
 
 В корневой папке проекта создайте файл `.env` на основе `.env_example`.
@@ -49,6 +49,7 @@ Docker Compose соберёт и запустит два контейнера:
 
 # Основные страницы приложения
 **Вики-приложения:** [Документация (Wiki)](https://github.com/SleepyDevil-stud/team-finder-ad/wiki) 
+
 **Главная страница приложения:** [http://localhost:8000/projects/list/](http://localhost:8000/projects/list/)
 
 **Панель администратора Django:** [http://localhost:8000/admin/](http://localhost:8000/admin/)

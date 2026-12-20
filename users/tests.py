@@ -3,6 +3,7 @@ from django.urls import reverse
 
 from .models import User
 
+
 class RegistrationTests(TestCase):
     def test_registration_requires_phone_and_creates_avatar(self):
         response = self.client.post(reverse('users:register'), {

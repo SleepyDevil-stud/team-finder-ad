@@ -15,6 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 from common.constants import (
     AVATAR_FONT_SIZE,
     AVATAR_SIZE,
+    BACKGROUND_PALETTE,
     USER_ABOUT_MAX_LENGTH,
     USER_NAME_MAX_LENGTH,
     USER_PHONE_MAX_LENGTH,
@@ -71,14 +72,7 @@ class UserManager(BaseUserManager):
 
 def generate_avatar(first_letter: str) -> ContentFile:
     """Генерирует аватарку с первой буквой имени на однотонном фоне."""
-    background_palette = [
-        (92, 122, 138),
-        (108, 138, 92),
-        (138, 108, 92),
-        (108, 92, 138),
-        (138, 122, 92),
-        (92, 138, 138),
-    ]
+    background_palette = BACKGROUND_PALETTE
     image = Image.new(
         "RGB",
         (AVATAR_SIZE, AVATAR_SIZE),
@@ -160,7 +154,7 @@ class User(AbstractBaseUser, PermissionsMixin):
     class Meta:
         verbose_name = "Пользователь"
         verbose_name_plural = "Пользователи"
-        ordering = ["id"]
+        ordering = ["date_joined"]
 
     def __str__(self):
         return f"{self.name} {self.surname} <{self.email}>"

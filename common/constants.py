@@ -11,3 +11,12 @@ USER_ABOUT_MAX_LENGTH = 256
 
 PROJECT_NAME_MAX_LENGTH = 200
 SKILL_NAME_MAX_LENGTH = 124
+
+BACKGROUND_PALETTE = (
+        (92, 122, 138),
+        (108, 138, 92),
+        (138, 108, 92),
+        (108, 92, 138),
+        (138, 122, 92),
+        (92, 138, 138),
+)

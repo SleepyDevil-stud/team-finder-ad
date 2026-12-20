@@ -9,6 +9,7 @@ from django.contrib.auth.forms import PasswordChangeForm
 from django.shortcuts import get_object_or_404, redirect, render
 
 from common.pagination import get_page
+
 from .forms import LoginForm, ProfileForm, RegisterForm
 from .models import User
 

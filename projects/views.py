@@ -1,13 +1,14 @@
 import json
+from http import HTTPStatus
 
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponseForbidden, JsonResponse
-from http import HTTPStatus
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_POST
 
 from common.constants import SKILL_NAME_MAX_LENGTH, SKILL_SEARCH_LIMIT
 from common.pagination import get_page
+
 from .forms import ProjectForm
 from .models import Project, Skill
 
@@ -75,7 +76,9 @@ def project_create(request):
 def project_edit(request, project_id):
     project = get_object_or_404(Project, pk=project_id)
     if project.owner != request.user:
-        return HttpResponseForbidden("Недостаточно прав")
+        return HttpResponseForbidden(
+            "Редактировать проект может только его владелец."
+        )
 
     form = ProjectForm(request.POST or None, instance=project)
     if not form.is_valid():
@@ -93,6 +96,7 @@ def project_edit(request, project_id):
 @require_POST
 def toggle_participate(request, project_id):
     project = get_object_or_404(Project, pk=project_id)
+
     if (
         project.status != Project.STATUS_OPEN
         or project.owner == request.user
@@ -102,13 +106,19 @@ def toggle_participate(request, project_id):
             status=HTTPStatus.BAD_REQUEST,
         )
 
-    participant = not project.participants.filter(pk=request.user.pk).exists()
-    if participant:
-        project.participants.add(request.user)
-    else:
-        project.participants.remove(request.user)
+    is_participant = project.participants.filter(
+        pk=request.user.pk
+    ).exists()
 
-    return JsonResponse({"status": "ok", "participant": participant})
+    if is_participant:
+        project.participants.remove(request.user)
+    else:
+        project.participants.add(request.user)
+
+    return JsonResponse({
+        "status": "ok",
+        "participant": not is_participant,
+    })
 
 
 @login_required
@@ -130,15 +140,20 @@ def complete_project(request, project_id):
 @require_POST
 def toggle_favorite(request, project_id):
     project = get_object_or_404(Project, pk=project_id)
-    favorite = not request.user.favorite_projects.filter(
+
+    is_favorite = request.user.favorite_projects.filter(
         pk=project.pk
     ).exists()
-    if favorite:
-        request.user.favorite_projects.add(project)
-    else:
-        request.user.favorite_projects.remove(project)
 
-    return JsonResponse({"status": "ok", "favorite": favorite})
+    if is_favorite:
+        request.user.favorite_projects.remove(project)
+    else:
+        request.user.favorite_projects.add(project)
+
+    return JsonResponse({
+        "status": "ok",
+        "favorite": not is_favorite,
+    })
 
 
 @login_required
@@ -217,7 +232,7 @@ def remove_skill(request, project_id, skill_id):
     if project.owner != request.user:
         return JsonResponse(
             {"error": "forbidden"},
-            status=status.HTTPStatus.FORBIDDEN,
+            status=HTTPStatus.FORBIDDEN,
         )
 
     skill = get_object_or_404(Skill, pk=skill_id)

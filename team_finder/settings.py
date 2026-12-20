@@ -1,6 +1,5 @@
 from pathlib import Path
 
-from django.urls import reverse_lazy
 from decouple import config
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -109,7 +108,7 @@ USE_I18N = True
 USE_TZ = True
 
 AUTH_USER_MODEL = 'users.User'
-LOGIN_URL = reverse_lazy('users:login')
+LOGIN_URL = 'users:login'
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']

@@ -4,8 +4,8 @@ from django import forms
 from django.core.exceptions import ValidationError
 
 from common.validators import validate_github
-from .models import User
 
+from .models import User
 
 PHONE_PATTERN = re.compile(r"(?:8\d{10}|\+7\d{10})")
 
@@ -103,12 +103,6 @@ class ProfileForm(forms.ModelForm):
             "phone",
             "github_url",
         )
-        labels = {
-            "name": "Имя",
-            "surname": "Фамилия",
-            "phone": "Телефон",
-            "github_url": "Ссылка на Github",
-        }
 
     def clean_phone(self):
         return validate_phone(
